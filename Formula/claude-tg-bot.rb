@@ -34,4 +34,9 @@ class ClaudeTgBot < Formula
       shows the migration message instead of running the bot.
     EOS
   end
+
+  test do
+    # The sunset stub exits before the venv setup — safe to run as-is.
+    assert_match "pocket-agent", shell_output("#{bin}/claude-tg-bot")
+  end
 end

@@ -35,4 +35,12 @@ class PocketAgent < Formula
       (AGENT_BACKEND) — one per installation.
     EOS
   end
+
+  test do
+    # The launch scripts need a config.env and a Telegram login to run fully,
+    # so the test verifies the install layout instead.
+    assert_path_exists libexec/"pocket-agent"
+    assert_path_exists libexec/"pocket-agent-setup"
+    assert_path_exists libexec/"lib/env.sh"
+  end
 end
