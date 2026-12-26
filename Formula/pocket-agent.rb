@@ -1,8 +1,8 @@
 class PocketAgent < Formula
   desc "Run coding agents (Claude Code / OpenCode) via a Telegram userbot"
   homepage "https://github.com/Spinoza0/pocket-agent"
-  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "1561610d67dec4133cda6048a913b56d60602af456fb9aa8596ae309b709c16d"
+  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "0cd25e42636b57cb26c82c4c7e0165621ccbc9f9531f22b89c58c64d87f98921"
   license "MIT"
 
   depends_on "python@3"
@@ -20,8 +20,13 @@ class PocketAgent < Formula
       #!/bin/bash
       exec "#{libexec}/pocket-agent-setup" "$@"
     EOS
+    (bin/"pocket-agent-service").write <<~EOS
+      #!/bin/bash
+      exec "#{libexec}/pocket-agent-service" "$@"
+    EOS
     chmod 0755, bin/"pocket-agent"
     chmod 0755, bin/"pocket-agent-setup"
+    chmod 0755, bin/"pocket-agent-service"
   end
 
   def caveats
@@ -30,6 +35,8 @@ class PocketAgent < Formula
         pocket-agent-setup
       Then launch it:
         pocket-agent
+      Or run it as a background service (preflight checks, pid file + log):
+        pocket-agent-service start|stop|restart|status|logs
 
       The agent backend (claude or opencode) is chosen in the setup
       (AGENT_BACKEND) — one per installation.
@@ -41,6 +48,7 @@ class PocketAgent < Formula
     # so the test verifies the install layout instead.
     assert_path_exists libexec/"pocket-agent"
     assert_path_exists libexec/"pocket-agent-setup"
+    assert_path_exists libexec/"pocket-agent-service"
     assert_path_exists libexec/"lib/env.sh"
   end
 end
