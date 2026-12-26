@@ -1,8 +1,8 @@
 class ClaudeTgBot < Formula
-  desc "Run Claude Code via a Telegram userbot"
+  desc "Run Claude Code via a Telegram userbot (sunset — use pocket-agent)"
   homepage "https://github.com/Spinoza0/claude-tg-bot"
-  url "https://github.com/Spinoza0/claude-tg-bot/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "967758521c33b037a8714e04d3d0435da595eb99d8b6e5de9857212dc121d71a"
+  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "b956437c24b90e86ef279bbac15709693cda4ab1283a57c8dba61fe576e0fc05"
 
   depends_on "python@3"
 
@@ -25,10 +25,13 @@ class ClaudeTgBot < Formula
 
   def caveats
     <<~EOS
-      Configure the bot (interactive setup, creates ~/.claude-tg-bot/config.env):
-        claude-tg-bot-setup
-      Then launch it:
-        claude-tg-bot
+      claude-tg-bot is no longer maintained — the project was renamed and
+      moved to pocket-agent (same bot, plus OpenCode support):
+
+        brew install Spinoza0/tap/pocket-agent
+
+      This formula stays as the final claude-tg-bot release: launching it
+      shows the migration message instead of running the bot.
     EOS
   end
 end
