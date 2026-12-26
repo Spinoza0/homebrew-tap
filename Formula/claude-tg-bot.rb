@@ -1,8 +1,8 @@
 class ClaudeTgBot < Formula
   desc "Run Claude Code via a Telegram userbot (sunset — use pocket-agent)"
   homepage "https://github.com/Spinoza0/claude-tg-bot"
-  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.12.2.tar.gz"
-  sha256 "5afa0dac7cecb93beb9a48270c9a60192801ea0d4160a8563a33557cc16288f0"
+  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "01ec3c2a9f0df33a0f16abe5eab8376f9e0d3fd0a08154c9cf774b41c3305f41"
 
   depends_on "python@3"
 
