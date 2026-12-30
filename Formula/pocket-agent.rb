@@ -1,8 +1,8 @@
 class PocketAgent < Formula
   desc "Run coding agents (Claude Code / OpenCode) via a Telegram userbot"
   homepage "https://github.com/Spinoza0/pocket-agent"
-  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.23.2.tar.gz"
-  sha256 "7dc951ccf0af47f044a3d5fd2f9ca9904d8dfa3a1237c36b4bf984cba766c02e"
+  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "5d80cab1378b49cfcdd2bb2d461e802c8b1e838604ae2023bd617ff6e2356075"
   license "MIT"
 
   depends_on "python@3"
@@ -35,7 +35,8 @@ class PocketAgent < Formula
         pocket-agent-setup
       Then launch it:
         pocket-agent
-      Or run it as a systemd user service (logs go to journald):
+      Or run it as a system service (systemd on Linux, launchd on macOS;
+      logs go to the system journal / log file):
         pocket-agent-service install|uninstall|start|stop|restart|status|logs
 
       The agent backend (claude or opencode) is chosen in the setup
