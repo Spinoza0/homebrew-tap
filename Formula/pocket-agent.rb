@@ -1,8 +1,8 @@
 class PocketAgent < Formula
   desc "Run coding agents (Claude Code / OpenCode) via a Telegram userbot"
   homepage "https://github.com/Spinoza0/pocket-agent"
-  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.28.2.tar.gz"
-  sha256 "553f3e40b8805dfdd91f307b3f76c4a1fc363b6bb683237fe242ea7c25073780"
+  url "https://github.com/Spinoza0/pocket-agent/archive/refs/tags/v0.28.3.tar.gz"
+  sha256 "9b845b110359f7fcd23fc597b882ea17175a40371be0e97eaa5f814b6f069061"
   license "MIT"
 
   depends_on "python@3"
